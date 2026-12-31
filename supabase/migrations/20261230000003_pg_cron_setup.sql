@@ -1,0 +1,37 @@
+-- BEAST MODE — pg_cron & pg_net Scheduler Setup (Run after deploying your app URL & setting Vault secrets)
+--
+-- Prerequisites in Supabase Dashboard:
+-- 1. Enable extensions: pg_cron and pg_net (Database -> Extensions).
+-- 2. Add secrets in Supabase Vault (Settings -> Vault):
+--      select vault.create_secret('https://YOUR-DOMAIN.vercel.app', 'beastmode_app_url');
+--      select vault.create_secret('YOUR_LONG_RANDOM_CRON_SECRET', 'beastmode_cron_secret');
+-- 3. Run the cron.schedule command below manually in SQL Editor once secrets are stored.
+--
+-- Example (every minute dispatch):
+--
+-- select cron.schedule(
+--   'beastmode-dispatch-notifications',
+--   '* * * * *',
+--   $$
+--   select net.http_post(
+--     url := (select decrypted_secret from vault.decrypted_secrets where name = 'beastmode_app_url') || '/api/notifications/dispatch',
+--     headers := jsonb_build_object(
+--       'Content-Type', 'application/json',
+--       'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'beastmode_cron_secret')
+--     ),
+--     body := jsonb_build_object('source', 'pg_cron', 'triggeredAt', now())
+--   ) as request_id;
+--   $$
+-- );
+--
+-- To verify scheduled runs:
+--   select * from cron.job;
+--   select * from cron.job_run_details order by start_time desc limit 20;
+--
+-- To remove the job:
+--   select cron.unschedule('beastmode-dispatch-notifications');
+
+-- This migration intentionally contains no unguarded extension/secret calls so it runs cleanly
+-- on fresh local or hosted Postgres databases before deployment URLs and secrets exist.
+select 1;
+

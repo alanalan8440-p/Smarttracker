@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "BEAST MODE — Personal Discipline OS",
+  "short_name": "BEAST MODE",
+  "description": "Discipline. Consistency. Execution. Personal productivity, habit recurrence, learning hub, and smart push reminders.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#080B0A",
+  "theme_color": "#080B0A",
+  "categories": ["productivity", "lifestyle", "education"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "description": "View today's execution dashboard"
+    },
+    {
+      "name": "My Activities",
+      "url": "/activities",
+      "description": "Manage activities and trackers"
+    },
+    {
+      "name": "Notification Health",
+      "url": "/settings/notifications",
+      "description": "Check push notification diagnostics"
+    }
+  ]
+}
+
